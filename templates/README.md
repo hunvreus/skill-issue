@@ -20,19 +20,21 @@ Skip irrelevant sections. Keep version-specific exceptions, current release stat
 
 ## Where details belong
 
-| Location | What belongs there |
-| --- | --- |
-| Scripts, tests and CI | Repeatable procedures and rules a machine can check |
-| `README.md` | Product overview, setup and common commands |
-| `ARCHITECTURE.md` | Code map, important constraints and why decisions were made |
-| `CONTRIBUTING.md` | How external contributors can help, including whether you accept PRs |
-| `docs/` | User documentation |
-| `RELEASE.md` | Release order, verification and recovery around the automated steps |
+| Location              | What belongs there                                                   |
+| --------------------- | -------------------------------------------------------------------- |
+| Scripts, tests and CI | Repeatable procedures and rules a machine can check                  |
+| `README.md`           | Product overview, setup and common commands                          |
+| `ARCHITECTURE.md`     | Code map, important constraints and why decisions were made          |
+| `CONTRIBUTING.md`     | How external contributors can help, including whether you accept PRs |
+| `docs/`               | User documentation                                                   |
+| `RELEASE.md`          | Release order, verification and recovery around the automated steps  |
 
 Use existing equivalents. Add a separate guide only when a task needs detail that would distract from everyday work. Link it from `AGENTS.md` and say when to read it.
 
 ## Before adopting a template
 
 Check the actual scripts, CI, test fixtures and deployment triggers. Replace the example paths, package manager, commands and approval rules. Remove references to files and tools the project doesn't use. Preserve existing project-specific safeguards.
+
+If several agents need the same rules, keep one copy. For example, where symlinks are supported, point `CLAUDE.md` and `GEMINI.md` at `AGENTS.md`.
 
 Try the instructions on a real change. Can you locate the right test, run it and tell what remains unchecked? When mistakes repeat, prefer a test, a clearer command or a simpler implementation.
