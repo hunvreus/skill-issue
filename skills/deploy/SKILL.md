@@ -11,7 +11,7 @@ description: Set up, validate, or run deployment for the current app on Cloudfla
 2. **Propose before building**. If there is no deploy path, agree on target (Cloudflare, VPS, or Cloudflare in front of a VPS), environments, secrets, database/migrations, health check, and rollback before writing config.
 3. **Make it repeatable**. Prefer CI/CD over one-off manual commands.
 4. **Validate**. Use what is available: build, dry run, smoke test, health check, logs.
-5. **Document**. Keep developer and operator notes under `docs/development/`, such as `deployment.md` or `environment.md`.
+5. **Document**. Update the project’s deployment instructions. Keep private operational details out of published docs.
 
 ## Output
 

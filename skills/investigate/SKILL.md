@@ -11,7 +11,7 @@ description: "Investigate live or deployed-app issues by gathering evidence from
 2. **Name the targets**. Environment, platform or host, service, and deployed version.
 3. **Gather read-only evidence**. Health endpoints, logs, metrics, recent deploys, config, resource usage.
 4. **Recommend a path**. Separate immediate mitigation (including rollback) from the root-cause fix.
-5. **Close knowledge gaps**. If the investigation surfaced missing operator knowledge, update `docs/development/`.
+5. **Close knowledge gaps**. Record reusable findings in the project's operator guide. Keep incident details and private data out of published docs.
 
 ## Guardrails
 

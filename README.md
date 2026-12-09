@@ -1,46 +1,34 @@
 # Skill Issue
 
-This is a small set of skills I use to plan, release, deploy, and operate software.
+These are the skills and project instructions I use to develop, release and operate software. I keep them short and focus on decisions an agent can't infer from the code.
 
-Agents know a lot but often need better defaults. They don't need to be micromanaged or forced into rigid processes; they just need a nudge in the right direction.
+- [Skills](#skills) are reusable workflows you can install.
+- [Templates](#templates) are starting points you adapt and keep in your own repository.
 
-These skills try to do just that:
+## Skills
 
-- They are concise and composable.
-- They describe the shape of work, not every implementation detail.
-- They leave judgment with the agent unless the task has known failure modes.
-- They stay discrete instead of trying to become a full development lifecycle.
-
-## Quickstart
-
-This repo is a skill pack for the `skills` CLI. The `SKILL.md` files define reusable agent workflows, `agents/openai.yaml` adds OpenAI/Codex-facing metadata, and `templates/` contains starter files grouped by category/tech, including `AGENTS.md` policies for app repos.
-
-Install the repo:
+Choose which skills to install with the [skills CLI](https://github.com/vercel-labs/skills).
 
 ```sh
 npx skills add hunvreus/skill-issue
 ```
 
-Install every skill without prompting:
+To install every skill for all agents without prompting, append `--all`.
 
-```sh
-npx skills add hunvreus/skill-issue --all
-```
+| Skill                                            | When to use it                                                                  |
+| ------------------------------------------------ | ------------------------------------------------------------------------------- |
+| [deploy](skills/deploy/SKILL.md)                 | Set up a deployment or check whether an app is ready to deploy.                 |
+| [investigate](skills/investigate/SKILL.md)       | Trace a production or staging issue using logs, metrics and deployment history. |
+| [overhaul](skills/overhaul/SKILL.md)             | Plan and carry out a larger change across a repository or subsystem.            |
+| [release](skills/release/SKILL.md)               | Prepare, verify and publish a release with approval.                            |
+| [second-opinion](skills/second-opinion/SKILL.md) | Ask another local AI CLI to review a proposal and weigh its feedback.           |
+
+## Templates
+
+Start with [Writing AGENTS.md](templates/README.md) for guidance on which rules to include, what to automate and when to link a separate guide.
+
+The [full-stack TypeScript example](templates/fullstack-js/AGENTS.md) uses React, shadcn/ui, Drizzle, Vitest and Playwright. Copy the relevant sections into your repository's `AGENTS.md`. Check the paths, commands and release rules against your project before committing.
 
 ## License
 
-[MIT](./LICENSE)
-
-## Skills
-
-- [`deploy`](./skills/deploy/SKILL.md): set up or validate app deployment.
-- [`investigate`](./skills/investigate/SKILL.md): investigate live app or deployment issues.
-- [`overhaul`](./skills/overhaul/SKILL.md): plan and run cautious multi-step codebase improvement.
-- [`release`](./skills/release/SKILL.md): prepare and validate releases.
-- [`second-opinion`](./skills/second-opinion/SKILL.md): ask another local AI CLI to critique a proposal.
-
-## Agent Templates
-
-Reusable templates live in [`templates`](./templates/), grouped by category/tech.
-
-- [`fullstack-js`](./templates/fullstack-js/AGENTS.md): `AGENTS.md` template for TypeScript full-stack web apps with React UI, shadcn component conventions, Drizzle schemas/migrations, and separated `src/components`, `src/lib`, and `src/server` ownership.
+[MIT](LICENSE)
