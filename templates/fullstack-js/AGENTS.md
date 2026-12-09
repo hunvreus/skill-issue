@@ -1,55 +1,37 @@
-# Agent rules
+# Full-stack TypeScript app
 
-## Communication
-- Keep answers concise, technical, and direct.
-- If scope is partial, state exactly what is not included.
+Keep changes focused. Report what you verified and any gaps.
 
-## Architecture
-- Keep API route handlers thin; put validation, permissions, and database behavior in server services.
-- Keep reusable UI in `src/components`, client API helpers in `src/lib`, server behavior in `src/server`, and data models in Drizzle schemas/migrations.
-- Prefer small, function-first modules with explicit boundary contracts: typed inputs/outputs, side effects, error shape, and failure behavior.
+## Architecture and code
 
-## UI
-- Add UI primitives through the shadcn registry: `pnpm dlx shadcn@latest add ...`.
-- Prefer standard shadcn composition patterns.
-- Keep feature UI in its feature folder; promote to shared components only when reused.
+- Read `ARCHITECTURE.md` before changing subsystem boundaries. Record consequential decisions, surprising constraints and their rationale there.
+- Keep route handlers thin. Put authorization, validation and persistence in `src/server`. Define data models and migrations in Drizzle. Keep client API helpers in `src/lib`.
+- Prefer small functions, clear names, simple control flow and explicit failures. Comment on non-obvious intent and constraints.
+- Inline single-use helpers when the inline code is clearer. Extract shared behavior when callers depend on the same contract or must change together. Similar code alone is a weak reason to share it.
+- Validate inputs at system boundaries. Check dependency types before assuming an API shape. Use narrow interfaces and top-level type imports. Limit and explain unavoidable `any`.
+- Ask before removing intentional behavior. Check existing consumers and stored data before changing a contract. Remove superseded code once callers have migrated.
 
-## Code style
-- Prefer short names when clear.
-- Keep control flow explicit; use simple deterministic structures like `Map`, arrays, and plain objects.
-- Normalize loose inputs at module edges and keep error paths explicit.
+## Interface
 
-## TypeScript
-- Use strict boundary types, typed imports, and narrow interfaces.
-- Avoid `any`; if unavoidable, keep scope narrow and document why.
-- Verify dependency typings before guessing external API shapes.
-- Use top-level type imports; do not change behavior just to silence dependency type errors.
-
-## Change management
-- Ask before removing behavior that appears intentional.
-- Do not preserve backward compatibility unless explicitly requested.
-- Keep user-facing bindings/config controls data-driven, not hardcoded.
-- After large changes/removals, prune dead code and simplify touched dependencies.
+- Keep feature UI with its feature. Reuse existing components first. Add missing primitives to `src/components/ui` through the shadcn/ui registry. Follow the documented composition patterns.
+- Drive configuration controls from the schema. Enforce permissions on the server even when the UI hides an action.
 
 ## Testing
-- Add or update focused tests when changing behavior, permissions, parsing, persistence, jobs, exports, notifications, or public/server API contracts.
-- Run the narrowest useful verification first, then broader checks when the change touches shared behavior.
-- For broad or cross-cutting changes, run `pnpm typecheck`, `pnpm test`, and `pnpm build`.
-- Do not remove tests just to make a suite pass; fix behavior or update stale expectations deliberately.
+
+- Cover changed behavior at the narrowest useful level. For bugs, reproduce the failure in a regression test. Reuse nearby fixtures.
+- Put Vitest cases beside the implementation in `*.test.ts`. Run a file with `pnpm exec vitest run <path>`.
+- Put persistence and service integration cases in `tests/integration/`. Run `pnpm test:integration` against an isolated database.
+- Put browser flows in `tests/e2e/*.spec.ts`. Run a file with `pnpm test:e2e <path>`.
+- Run every changed test. Fix failures or explain why an expectation is stale when updating it.
+- Run `pnpm validate` for routine checks. Run affected integration and browser suites separately. For cross-cutting changes, also run `pnpm build`.
 
 ## Documentation
-- Use sentence-case Markdown headings.
-- Comment only non-obvious intent, invariants, edge cases, and tradeoffs.
-- Update docs, examples, `CHANGELOG.md`, and `TODO.md` with behavior/config/workflow/API/architecture changes.
-- Prefer editing existing docs; do not add empty categories, placeholder docs, private route catalogs, or unvalidated OpenAPI specs.
-- Keep transient notes, audits, feedback rounds, and baselines in `.tmp/`, issues, or temporary branches.
-- Structure:
-  - `README.md`: product overview, setup, common commands, and links.
-  - `ARCHITECTURE.md`: system mechanics, runtime shape, data flow, invariants, and non-obvious decisions.
-  - `TODO.md`: the single unresolved-work list; no TODO/backlog files under `docs/`.
-  - `CHANGELOG.md`: implemented visible changes using Keep a Changelog.
-  - `docs/index.md`: docs entrypoint; no `README.md` under `docs/`.
-  - `docs/features/*.md`: expected product behavior and user/agent-visible invariants.
-  - `docs/api/*.md`: external or agent-facing contracts; no private app route catalog.
-  - `docs/development/*.md`: local setup, testing, migrations, and safe change workflows.
-  - OpenAPI: only for stable external contracts when validation/generation keeps it correct.
+
+- Update affected user docs and examples with the change. Edit source files and regenerate derived output.
+- Give each page one purpose. Teach through a worked example, solve a task, describe a contract for lookup, or explain why something works. Link related pages.
+- Address the reader directly. Use sentence-case headings, plain language, exact names and working examples. Show how to verify the result of a procedure.
+
+## Releases
+
+- Follow `RELEASE.md` when preparing, publishing or recovering a release.
+- Obtain explicit approval for the exact target before publishing packages, pushing release tags or deploying to production.
