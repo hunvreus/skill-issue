@@ -1,6 +1,6 @@
 # Grok
 
-Check `grok --help` for single-turn file input and tool restrictions. Confirm this version accepts an empty tool allowlist and no external tools are active.
+Check `grok --help` for single-turn file input and tool restrictions. Verify that an empty allowlist disables every built-in tool and no MCP servers or plugins are active. Skip Grok if uncertain. Permission mode alone cannot guarantee isolation.
 
 ```sh
 grok --prompt-file proposal.md --verbatim --max-turns 1 \

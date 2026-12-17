@@ -1,6 +1,6 @@
 # Codex
 
-Check `codex exec --help` and `codex features list`. Use [non-interactive mode](https://developers.openai.com/codex/noninteractive/) in the temporary directory. Read-only mode by itself allows reads outside that directory.
+Check `codex exec --help` and `codex features list`. Use [non-interactive mode](https://developers.openai.com/codex/noninteractive/) in the temporary directory. Read-only mode still permits file reads. Before running, verify that the environment blocks access to other workspaces and personal files and that no external tools or MCP servers are active. If you cannot verify both, skip Codex.
 
 ```sh
 codex exec --ephemeral --sandbox read-only --skip-git-repo-check \

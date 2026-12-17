@@ -7,14 +7,15 @@ description: Review a diff, pull request or local changes for correctness, regre
 
 ## Workflow
 
-1. Identify the intended behavior, comparison base and scope. Include untracked files when reviewing local work.
-2. Check requirements and regressions first. Trace changed contracts through callers, tests and user-facing docs. Separately check repository rules.
-3. Load only relevant checks for [security](references/security.md), [performance](references/performance.md) or [maintainability](references/maintainability.md). Honor a narrower requested focus.
+1. Establish intent, base revision and scope. Include untracked files for local work.
+2. Check behavior against requirements, then repository rules. Trace changed contracts through callers, stored data and queued jobs. Check older deployed clients and mixed versions during rollout. Check tests and user-facing docs.
+3. Test suspected regressions on isolated copies of base and candidate. Never stash or switch the user’s checkout. If impractical, cite the code path and assumptions.
+4. Respect the requested focus. Load relevant checks for [security](references/security.md), [performance](references/performance.md) or [maintainability](references/maintainability.md).
 
 ## Output
 
-Lead with actionable findings ordered by impact. Give the file and line, triggering scenario, consequence and smallest useful fix. Separate confirmed defects from open questions. If clear, say so. State what you verified and what remains untested.
+Order findings by impact. Give file and line, trigger, consequence, reproducible evidence and smallest useful fix. Separate hypotheses. State verification gaps even when clear.
 
 ## Guardrails
 
-Skip style preferences and unrelated pre-existing issues. Keep the review local and read-only unless the user requests fixes or posting.
+Skip style preferences and unrelated existing issues. Leave source and PRs untouched unless asked.

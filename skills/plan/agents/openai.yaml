@@ -1,0 +1,7 @@
+interface:
+  display_name: "Plan"
+  short_description: "Settle scope, trade-offs and acceptance criteria"
+  default_prompt: "Use $plan to challenge the assumptions behind this change and propose a scope we can verify."
+
+policy:
+  allow_implicit_invocation: true

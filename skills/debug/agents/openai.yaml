@@ -1,0 +1,7 @@
+interface:
+  display_name: "Debug"
+  short_description: "Reproduce a local bug and verify its cause and fix"
+  default_prompt: "Use $debug to reproduce this failure locally, prove the cause and verify any requested fix."
+
+policy:
+  allow_implicit_invocation: true
