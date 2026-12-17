@@ -1,0 +1,7 @@
+interface:
+  display_name: "Consult"
+  short_description: "Get an independent critique from selected AI CLIs"
+  default_prompt: "Use $consult to get a second opinion on the current proposal and weigh the feedback."
+
+policy:
+  allow_implicit_invocation: false

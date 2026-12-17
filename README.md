@@ -15,14 +15,31 @@ npx skills add hunvreus/skill-issue
 
 To install every skill for all agents without prompting, append `--all`.
 
-| Skill                                            | When to use it                                                                  |
-| ------------------------------------------------ | ------------------------------------------------------------------------------- |
-| [deploy](skills/deploy/SKILL.md)                 | Set up a deployment or check whether an app is ready to deploy.                 |
-| [investigate](skills/investigate/SKILL.md)       | Trace a production or staging issue using logs, metrics and deployment history. |
-| [overhaul](skills/overhaul/SKILL.md)             | Plan and carry out a larger change across a repository or subsystem.            |
-| [release](skills/release/SKILL.md)               | Prepare, verify and publish a release with approval.                            |
-| [second-opinion](skills/second-opinion/SKILL.md) | Ask another local AI CLI to review a proposal and weigh its feedback.           |
-| [setup](skills/setup/SKILL.md)                   | Create or refresh project instructions from the repository.                    |
+| Skill                                      | When to use it                                                                     |
+| ------------------------------------------ | ---------------------------------------------------------------------------------- |
+| [consult](skills/consult/SKILL.md)         | Get a second opinion from one or more local AI CLIs.                               |
+| [deploy](skills/deploy/SKILL.md)           | Set up a deployment or check whether an app is ready to deploy.                    |
+| [investigate](skills/investigate/SKILL.md) | Trace a production or staging issue using logs, metrics and deployment history.    |
+| [overhaul](skills/overhaul/SKILL.md)       | Plan and carry out a larger change across a repository or subsystem.               |
+| [release](skills/release/SKILL.md)         | Prepare, verify and publish a release with approval.                               |
+| [review](skills/review/SKILL.md)           | Review a change against requirements, project rules and relevant risks.            |
+| [setup](skills/setup/SKILL.md)             | Create or refresh project instructions from the repository.                        |
+| [triage](skills/triage/SKILL.md)           | Verify affected versions, assess severity and recommend what to do about a report. |
+
+### Getting a second opinion
+
+`$consult` replaces `$second-opinion`. Name reviewers with `$consult claude` or `$consult grok and gemini`. Use `$consult all` for every available reviewer among Claude, Codex, Gemini and Grok. Each CLI can send the brief to a paid service. The skill checks availability on each run and asks before choosing an unnamed reviewer.
+
+Optionally keep personal defaults in `~/.config/skill-issue/config.md` on your machine.
+
+```md
+## Consult
+
+- Preferred reviewers are Claude and Grok.
+- Allow 180 seconds per reviewer.
+```
+
+These preferences guide suggestions and never authorize a call. Your current request takes precedence. Keep credentials and installation status out of this file.
 
 ## Templates
 
