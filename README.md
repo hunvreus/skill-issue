@@ -22,12 +22,11 @@ To install every skill for all agents without prompting, append `--all`.
 | [overhaul](skills/overhaul/SKILL.md)             | Plan and carry out a larger change across a repository or subsystem.            |
 | [release](skills/release/SKILL.md)               | Prepare, verify and publish a release with approval.                            |
 | [second-opinion](skills/second-opinion/SKILL.md) | Ask another local AI CLI to review a proposal and weigh its feedback.           |
+| [setup](skills/setup/SKILL.md)                   | Create or refresh project instructions from the repository.                    |
 
 ## Templates
 
-Start with [Writing AGENTS.md](templates/README.md) for guidance on which rules to include, what to automate and when to link a separate guide.
-
-The [full-stack TypeScript example](templates/fullstack-js/AGENTS.md) uses React, shadcn/ui, Drizzle, Vitest and Playwright. Copy the relevant sections into your repository's `AGENTS.md`. Check the paths, commands and release rules against your project before committing.
+Run `$setup` in a project or use the [template guide](templates/README.md) to adapt [AGENTS.md](templates/AGENTS.md) by hand. Add [ARCHITECTURE.md](templates/ARCHITECTURE.md) or [RELEASE.md](templates/RELEASE.md) only when the project needs them. The guide includes a full-stack TypeScript example.
 
 ## License
 

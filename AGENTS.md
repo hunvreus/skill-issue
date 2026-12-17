@@ -34,6 +34,5 @@
 ## Templates
 
 - Follow the [template guide](templates/README.md) when editing examples. Keep instructions for adapting a template in that guide.
-- Reusable templates belong under `templates/<category-tech>/`.
-- Template bundles can include `AGENTS.md` and related starter files.
-- Use descriptive category/tech directory names such as `fullstack-js`.
+- Keep reusable templates directly under `templates/`. Put stack-specific examples in `templates/README.md`.
+- Keep skills usable when installed individually. Project guides hold local decisions and recovery instructions.

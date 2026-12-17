@@ -1,0 +1,7 @@
+interface:
+  display_name: "Project Setup"
+  short_description: "Adapt agent instructions to a repository"
+  default_prompt: "Use $setup to create or refresh this repository’s agent instructions and any needed project guides."
+
+policy:
+  allow_implicit_invocation: true
