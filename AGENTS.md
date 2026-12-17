@@ -34,5 +34,5 @@
 ## Templates
 
 - Follow the [template guide](templates/README.md) when editing examples. Keep instructions for adapting a template in that guide.
-- Keep reusable templates directly under `templates/`. Put stack-specific examples in `templates/README.md`.
+- Keep reusable templates directly under `templates/`. Keep complete project examples in `examples/<stack>/` and link them from the template guide.
 - Keep skills usable when installed individually. Project guides hold local decisions and recovery instructions.

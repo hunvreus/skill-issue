@@ -10,4 +10,4 @@ description: Create or refresh AGENTS.md and project guides when setting up a re
 3. Link existing guides. Add `ARCHITECTURE.md` for hard-to-infer boundaries or `RELEASE.md` for release order and recovery only where needed.
 4. Verify paths and commands. Run a safe, focused check and report gaps.
 
-Use the examples in `../../templates/` relative to this skill when available. Preserve existing safeguards and symlinks. Ask when a missing policy affects the work. Edit only documentation.
+When available, use `../../templates/` for structure and `../../examples/js-fullstack/` for a worked example. Verify every project detail independently. Preserve existing safeguards and symlinks. Ask when a missing policy affects the work. Edit only documentation.

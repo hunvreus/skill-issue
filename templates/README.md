@@ -10,16 +10,17 @@ Start with [AGENTS.md](AGENTS.md). Copy it into the project, replace the `{{plac
 
 Use existing equivalents. Link each guide from the relevant rule and say when to read it. A small project may only need a few lines in `AGENTS.md`. Keep reusable workflows in skills. Document only the parts that vary by project. Keep common setup commands in the project README, repeatable checks in scripts or CI, and release history in the changelog or deployment records.
 
-## Example for a full-stack TypeScript app
+## Worked example
 
-These examples assume React, shadcn/ui, Drizzle, Vitest and Playwright. Check the project’s actual commands, directories and triggers before adopting any of them.
+Proofroom is a fictional design review app built with TypeScript, React, shadcn/ui, Drizzle and Cloudflare Workers. These are sample project documents. The source files, commands and deployment workflows they describe are illustrative.
 
-> - Keep route handlers thin. Check permissions in `src/server` even when the interface hides an action. Define migrations in Drizzle.
-> - Reuse feature components first. Add missing primitives to `src/components/ui` through the shadcn/ui registry.
-> - Keep unit tests beside the implementation. Run one with `pnpm exec vitest run <path>`.
-> - `pnpm validate` skips integration and browser tests. For persistence changes, run `pnpm test:integration` against an isolated database. For UI flows, run `pnpm test:e2e <path>`.
+Suppose a client approves a design from an old browser tab after a new revision arrives.
 
-A release guide might explain that a version tag publishes two packages. If the second publish fails, check the first package’s checksum before retrying the failed job with the same artifacts.
+- [AGENTS.md](../examples/js-fullstack/AGENTS.md) tells you where to make the change and which tests the routine check skips.
+- [ARCHITECTURE.md](../examples/js-fullstack/ARCHITECTURE.md) explains why the database checks the revision during the write.
+- [RELEASE.md](../examples/js-fullstack/RELEASE.md) turns the same scenario into a staging check and explains what a rollback restores.
+
+Keep repeatable work such as [reviewing a diff](../skills/review/SKILL.md) or [preparing a release](../skills/release/SKILL.md) in skills. Keep the two-tab check and the migration order in the project.
 
 ## Check the result
 

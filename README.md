@@ -43,7 +43,9 @@ These preferences guide suggestions and never authorize a call. Your current req
 
 ## Templates
 
-Run `$setup` in a project or use the [template guide](templates/README.md) to adapt [AGENTS.md](templates/AGENTS.md) by hand. Add [ARCHITECTURE.md](templates/ARCHITECTURE.md) or [RELEASE.md](templates/RELEASE.md) only when the project needs them. The guide includes a full-stack TypeScript example.
+Run `$setup` in a project or use the [template guide](templates/README.md) to adapt [AGENTS.md](templates/AGENTS.md) by hand. Add [ARCHITECTURE.md](templates/ARCHITECTURE.md) or [RELEASE.md](templates/RELEASE.md) only when the project needs them.
+
+See how the three files fit together in [Proofroom](examples/js-fullstack/AGENTS.md), a fictional TypeScript app for reviewing designs. The example includes its [approval flow](examples/js-fullstack/ARCHITECTURE.md) and [release procedure](examples/js-fullstack/RELEASE.md).
 
 ## License
 
