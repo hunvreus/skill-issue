@@ -1,0 +1,7 @@
+interface:
+  display_name: "Triage"
+  short_description: "Verify a report and recommend a disposition"
+  default_prompt: "Use $triage to verify this report, identify affected versions and recommend the next action."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Review"
+  short_description: "Review a change against requirements and project rules"
+  default_prompt: "Use $review to check this change for regressions, affected consumers and evidence of impact."
+
+policy:
+  allow_implicit_invocation: true

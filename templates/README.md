@@ -1,40 +1,29 @@
-# Writing AGENTS.md
+# Project instructions
 
-Start with the [full-stack TypeScript example](fullstack-js/AGENTS.md). Copy the relevant sections into the project's root `AGENTS.md`. Maintain that copy in the project so each checkout carries the instructions that match its code.
+Start with [AGENTS.md](AGENTS.md). Copy it into the project, replace the `{{placeholders}}` with verified facts and remove unused sections and links. Or run the [setup skill](../skills/setup/SKILL.md) in the target repository.
 
-## What to include
+| File | Keep it when |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | A local rule changes how someone should approach a task. |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | A boundary, compatibility constraint or decision needs an explanation. |
+| [RELEASE.md](RELEASE.md) | Publishing order, verification or recovery requires knowledge missing from the automation. |
 
-Keep rules that change how an agent would work here. A useful rule answers a concrete question.
+Use existing equivalents. Link each guide from the relevant rule and say when to read it. A small project may only need a few lines in `AGENTS.md`. Keep reusable workflows in skills. Document only the parts that vary by project. Keep common setup commands in the project README, repeatable checks in scripts or CI, and release history in the changelog or deployment records.
 
-- **Architecture.** Which boundaries must survive a refactor? Which contracts or stored data must remain compatible?
-- **Code and UI.** Which local patterns should the agent reuse? Where does the project deliberately differ from framework defaults?
-- **Testing.** Where does each kind of test belong? How do you run one? Which checks need fixtures, isolated services or a separate command?
-- **Documentation.** Who reads it? Where is the source? Which editorial decisions need judgment?
-- **Releases.** Which actions publish, deploy or change live state? State approval requirements directly and link the procedure.
+## Worked example
 
-For example, if routine checks skip browser tests, make that easy to discover.
+Proofroom is a fictional design review app built with TypeScript, React, shadcn/ui, Drizzle and Cloudflare Workers. These are sample project documents. The source files, commands and deployment workflows they describe are illustrative.
 
-> Put browser regressions in `tests/e2e/*.spec.ts`. Run `pnpm test:e2e <path>` separately because `pnpm validate` skips browser tests.
+Suppose a client approves a design from an old browser tab after a new revision arrives.
 
-Skip irrelevant sections. Keep version-specific exceptions, current release status and temporary tasks out of standing instructions.
+- [AGENTS.md](../examples/js-fullstack/AGENTS.md) tells you where to make the change and which tests the routine check skips.
+- [ARCHITECTURE.md](../examples/js-fullstack/ARCHITECTURE.md) explains why the database checks the revision during the write.
+- [RELEASE.md](../examples/js-fullstack/RELEASE.md) turns the same scenario into a staging check and explains what a rollback restores.
 
-## Where details belong
+Keep repeatable work such as [reviewing a diff](../skills/review/SKILL.md) or [preparing a release](../skills/release/SKILL.md) in skills. Keep the two-tab check and the migration order in the project.
 
-| Location              | What belongs there                                                   |
-| --------------------- | -------------------------------------------------------------------- |
-| Scripts, tests and CI | Repeatable procedures and rules a machine can check                  |
-| `README.md`           | Product overview, setup and common commands                          |
-| `ARCHITECTURE.md`     | Code map, important constraints and why decisions were made          |
-| `CONTRIBUTING.md`     | How external contributors can help, including whether you accept PRs |
-| `docs/`               | User documentation                                                   |
-| `RELEASE.md`          | Release order, verification and recovery around the automated steps  |
+## Check the result
 
-Use existing equivalents. Add a separate guide only when a task needs detail that would distract from everyday work. Link it from `AGENTS.md` and say when to read it.
+Try one real change. Can you find the right test, run it and identify what remains unchecked? Can you tell which action affects production? Delete any rule that adds no useful information.
 
-## Before adopting a template
-
-Check the actual scripts, CI, test fixtures and deployment triggers. Replace the example paths, package manager, commands and approval rules. Remove references to files and tools the project doesn't use. Preserve existing project-specific safeguards.
-
-If several agents need the same rules, keep one copy. For example, where symlinks are supported, point `CLAUDE.md` and `GEMINI.md` at `AGENTS.md`.
-
-Try the instructions on a real change. Can you locate the right test, run it and tell what remains unchecked? When mistakes repeat, prefer a test, a clearer command or a simpler implementation.
+Keep one copy of shared instructions. Preserve existing links from `CLAUDE.md` or `GEMINI.md` and any agent-specific rules.
