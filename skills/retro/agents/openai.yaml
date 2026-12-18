@@ -1,0 +1,7 @@
+interface:
+  display_name: "Retro"
+  short_description: "Find preventable mistakes in a work session"
+  default_prompt: "Use $retro to review this session and suggest the smallest change that would prevent a repeat."
+
+policy:
+  allow_implicit_invocation: false

@@ -11,6 +11,6 @@ For each repository, compare the verified live revision with the candidate. Insp
 
 ## Confirm and recheck
 
-Group included, deferred and already released changes by target. Flag undecided items. Excluding work never authorizes deletion.
+Group included, deferred and already released changes by target. Flag undecided items. For each inventory gap, show whether it could change the release decision. A verified candidate diff can rule out unrelated work on an inaccessible fork. An unverified live revision blocks comparison. Excluding work never authorizes deletion.
 
 Record the confirmed scope. Before each publishing action, refresh the inventory and reconcile expected merges and version edits. Compare the entire live-to-candidate diff with the confirmed scope. Stop on missing or extra changes. Reconfirm changed scope and obtain approval for each new revision.

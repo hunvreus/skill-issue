@@ -20,10 +20,12 @@ To install every skill for all agents without prompting, append `--all`.
 | [consult](skills/consult/SKILL.md)         | Get a second opinion from one or more local AI CLIs.                               |
 | [debug](skills/debug/SKILL.md)             | Reproduce a local failure, prove its cause and verify a requested fix.             |
 | [deploy](skills/deploy/SKILL.md)           | Set up a deployment or check whether an app is ready to deploy.                    |
+| [handoff](skills/handoff/SKILL.md)         | Give another session verified progress, open questions and the next step.          |
 | [investigate](skills/investigate/SKILL.md) | Trace a production or staging issue using logs, metrics and deployment history.    |
 | [overhaul](skills/overhaul/SKILL.md)       | Plan and carry out a larger change across a repository or subsystem.               |
 | [plan](skills/plan/SKILL.md)               | Challenge assumptions and agree on scope, trade-offs and acceptance checks.        |
 | [release](skills/release/SKILL.md)         | Inventory outstanding work, confirm scope and publish an approved revision.        |
+| [retro](skills/retro/SKILL.md)             | Find preventable mistakes in a session and recommend a targeted change.            |
 | [review](skills/review/SKILL.md)           | Review a change against requirements, project rules and relevant risks.            |
 | [setup](skills/setup/SKILL.md)             | Create or refresh project instructions from the repository.                        |
 | [triage](skills/triage/SKILL.md)           | Verify affected versions, assess severity and recommend what to do about a report. |

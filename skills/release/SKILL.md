@@ -1,6 +1,6 @@
 ---
 name: release
-description: Check release readiness, confirm scope, prepare version changes and release notes, or publish an approved revision.
+description: Only on explicit request, check release readiness, confirm scope, prepare version changes and release notes, or publish an approved revision.
 ---
 
 # Release
@@ -15,4 +15,4 @@ description: Check release readiness, confirm scope, prepare version changes and
 
 ## Guardrails
 
-Stop on incomplete inventory or changed scope. Scope confirmation alone permits local preparation only.
+Stop if scope changes or an unknown could affect what ships, the target or recovery. Report unrelated gaps and why they cannot affect this release. Scope confirmation alone permits local preparation only.

@@ -7,11 +7,12 @@ description: Diagnose a local bug, failing test or performance regression, isola
 
 ## Workflow
 
-1. Reduce the failure to a repeatable command and expected result. For intermittent failures, record failure counts across repeated runs under fixed conditions.
-2. Predict what would distinguish the leading explanations. Change one variable and rerun. Trace the first divergence until you can explain the symptom.
-3. Before fixing, add or identify a regression test and run it on unfixed code. Confirm it fails for the observed reason. If automation is impractical, capture a reproducible failing check.
-4. Make the smallest correction. Rerun the same check and adjacent cases. Report the cause, before and after evidence and remaining uncertainty.
+1. Reproduce the symptom on unfixed code. Confirm the check fails for the reported reason. For intermittent failures, record failure and attempt counts under fixed conditions. For slowdowns, compare the same workload against a known baseline.
+2. Pick an observation that competing explanations predict differently. Inspect actual state at that boundary or vary one input. Trace the first divergence from expected behavior.
+3. Before adding a guard, decide whether the failing state is valid. A missing user may be normal on a public route. On a protected route, trace how the request passed authentication. Check sibling paths for the same fault.
+4. For a requested fix, prefer a regression test through the affected interface. If mocks would bypass the fault, use a focused script or real interaction instead. Rerun the failing check and adjacent cases. Report before and after evidence, cause and remaining uncertainty.
+5. If diagnosis required temporary instrumentation, suggest the smallest safe signal that would have exposed the fault sooner.
 
 ## Guardrails
 
-Diagnosis alone leaves source unchanged. If reproduction fails, report the missing evidence and next discriminating check. Keep live incident investigation read-only.
+Edit source or tests only for a requested fix. Never weaken assertions to make a fix pass. If reproduction fails, report the missing evidence and next discriminating check. Keep live incident investigation read-only.
